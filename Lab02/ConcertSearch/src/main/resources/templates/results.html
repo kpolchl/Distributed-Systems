@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Results</title></head>
+<body>
+<h1>Results for: <span th:text="${query}"></span></h1>
+<a href="/">← New Search</a>
+
+<div th:each="event : ${events}">
+    <img th:src="${event.imageUrl}" width="200"/>
+    <h2 th:text="${event.name}"></h2>
+    <p th:text="${event.date}"></p>
+    <p th:text="${event.city}"></p>
+    <p th:text="${event.address}"></p>
+    <a th:href="${event.link}" target="_blank">Buy Tickets</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Concert Search</title></head>
+<body>
+<h1>Search for nearby events</h1>
+<form th:action="@{/search}" th:object="${searchForm}" method="post">
+
+    <p>For specific Artist select "Specific Artist" type</p>
+
+    <label>Type: <select th:field="*{eventType}">
+        <option value="Concert">Concert</option>
+        <option value="">Specific Artist</option>
+        <option value="Event">Event</option>
+    </select> </label>
+
+    <label>Search: <input type="text" th:field="*{query}" required/></label>
+
+    <label>Location: <input type="text" th:field="*{location}"/></label>
+
+    <label>Date: <select th:field="*{date}">
+        <option value="any">Any</option>
+        <option value="week">Week</option>
+        <option value="next_week">Next week</option>
+        <option value="month">Month</option>
+        <option value="next_month">Next month</option>
+    </select> </label>
+
+    <label>Sort: <select th:field="*{sort}">
+        <option value="desc">Descending</option>
+        <option value="asc">Ascending</option>
+    </select> </label>
+
+    <button type="submit">Search</button>
+</form>
+</body>
+</html>
